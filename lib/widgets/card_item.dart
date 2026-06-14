@@ -48,21 +48,29 @@ class _CardItemState extends State<CardItem> {
             const SizedBox(height: 8),
             Text(widget.description),
             const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  vote++;
-                });
-              },
-              child: Text("Vote 👍 ($vote)"),
-            ),
-            ElevatedButton.icon(
-              onPressed: widget.onSupprimer,
-              icon: const Icon(Icons.delete),
-              label: const Text("Supprimer"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-              ),
+            Row(
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    setState(() {
+                      vote++;
+                    });
+                  },
+                  child: Text("Vote 👍 ($vote)"),
+                ),
+                const SizedBox(width: 80),  // ← gap entre les boutons
+                ElevatedButton.icon(
+                  onPressed: widget.onSupprimer,
+                  icon: const Icon(Icons.delete),
+                  label: const Text(
+                    "Supprimer",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
