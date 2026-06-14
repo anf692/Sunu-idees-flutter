@@ -28,7 +28,12 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  // ← AJOUTE LA METHODE ICI (dans la classe, avant build)
+  Future<void> _supprimerIdee(int id) async {
+    await _apiService.supprimerIdee(id);
+    await chargerIdees();
+  }
+
+  // AJOUTE LA METHODE  (dans la classe, avant build)
   void _afficherFormulaire(BuildContext context) {
     final titreController = TextEditingController();
     final descriptionController = TextEditingController();
@@ -114,6 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   titre: idee['titre'],
                   description: idee['description'],
                   image: idee['image'],
+                  onSupprimer: () => _supprimerIdee(idee['id']), 
                 );
               },
             ),

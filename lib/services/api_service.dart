@@ -46,6 +46,17 @@ class ApiService {
       throw Exception("Erreur lors de l'ajout");
     }
   }
+
+  Future<void> supprimerIdee(int id) async {
+    final response = await http.delete(
+      Uri.parse("$baseUrl/idees/$id/"),
+    );
+
+    if (response.statusCode != 204) {
+      throw Exception("Erreur lors de la suppression");
+    }
+  }
+  
 }
 
 

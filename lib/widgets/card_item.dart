@@ -5,12 +5,14 @@ class CardItem extends StatefulWidget {
   final String titre;
   final String description;
   final String image;
+  final VoidCallback onSupprimer; 
 
   const CardItem({
     super.key,
     required this.titre,
     required this.description,
     required this.image,
+    required this.onSupprimer,
   });
 
   @override
@@ -53,6 +55,14 @@ class _CardItemState extends State<CardItem> {
                 });
               },
               child: Text("Vote 👍 ($vote)"),
+            ),
+            ElevatedButton.icon(
+              onPressed: widget.onSupprimer,
+              icon: const Icon(Icons.delete),
+              label: const Text("Supprimer"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+              ),
             ),
           ],
         ),
